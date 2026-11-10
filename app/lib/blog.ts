@@ -2,17 +2,11 @@
 
 import { db } from "@/db";
 import { articlesTable } from "@/db/schema";
+import { eq } from "drizzle-orm";
 import { cacheTag, revalidateTag, updateTag } from "next/cache";
 import { Content } from "next/font/google";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-
-export type Article = {
-  titre: string;
-  contenu: string;
-};
-const articles_publiés: Article[] = [
-  { titre: "Titre", contenu: "Contenu de l'article" },
-];
 
 export async function getArticles() {
   "use cache"; // stop le résultat pour pas calcul a nouveau
@@ -24,36 +18,45 @@ export async function getArticles() {
 export async function createArticle(form: FormData) {
   const title = form.get("titre")?.toString();
   const content = form.get("contenu")?.toString();
-  if (!title || !content) return;
+  if (!title || !content) throw new Error("Erreur");
   await db.insert(articlesTable).values({ title, content });
 
   updateTag("articles_publiés");
   redirect("/blog");
 }
 
-export async function getArticle(id: number) {
-  const results = await db.select().from(articlesTable);
-  return results[id];
- // return articles_publiés[id];
+export async function getArticle(id: string) {
+  const results = await db
+    .select()
+    .from(articlesTable)
+    .where(eq(articlesTable.id, id))
+    .limit(1);
+  return results[0];
 }
 
-export async function deleteArticle(id: number) {
-  articles_publiés.splice(id, 1);
+export async function deleteArticle(id: string) {
+  await db.delete(articlesTable).where(eq(articlesTable.id, id));
 
   updateTag("articles_publiés");
   redirect("/blog");
 }
 
 export async function editArticle(form: FormData) {
-  const id = Number(form.get("id"));
-  const titre = form.get("titre")?.toString();
-  const contenu = form.get("contenu")?.toString();
+  await db
+    .update(articlesTable)
+    .set({
+      title: String(form.get("title")),
+      content: String(form.get("content")),
+      done: form.get("done") === "on",
+    })
+    .where(eq(articlesTable.id, String(form.get("id"))));
+  updateTag("articles_publiés");
+  redirect((await headers()).get("referer") ?? "/");
 
-  if (!Number.isInteger(id) || !articles_publiés[id]) return;
-  if (!titre || !contenu) return;
+  //if (!String.isInteger(id) || !articles_publiés[id]) return;
 
-  articles_publiés[id] = { titre, contenu };
+  // articles_publiés[id] = { titre, contenu };
 
   updateTag("articles_publiés");
-  redirect("/blog/" + id);
+  redirect("/blog/");
 }

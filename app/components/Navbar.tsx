@@ -13,7 +13,7 @@ export default function Navbar() {
 
         <li>
           <Link href="/my-first-page" className="hover:text-gray-400">
-            My First Page (page de test)
+            My First Page
           </Link>
         </li>
 
@@ -37,7 +37,7 @@ export default function Navbar() {
 
         <li>
           <Link href="/blog/" className="hover:text-gray-400">
-            Article en lecture
+            Articles publiés
           </Link>
         </li>
       </ul>
