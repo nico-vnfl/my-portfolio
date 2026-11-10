@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+
 export default function Navbar() {
   return (
     <nav className="bg-gray-800 text-white p-4">
@@ -35,14 +36,8 @@ export default function Navbar() {
         </li>
 
         <li>
-          <Link href="/blog/0" className="hover:text-gray-400">
+          <Link href="/blog/" className="hover:text-gray-400">
             Article en lecture
-          </Link>
-        </li>
-
-        <li>
-          <Link href="/blog" className="hover:text-gray-400">
-            Articles publiés
           </Link>
         </li>
       </ul>

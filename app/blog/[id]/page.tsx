@@ -8,7 +8,7 @@ type ArticlePageProps = {
 
 export default async function ArticlePage(props: ArticlePageProps) {
   const params = await props.params;
-  const id = Number(params.id);
+  const id = String(params.id);
   const article = await getArticle(id);
 
   if (!article) {

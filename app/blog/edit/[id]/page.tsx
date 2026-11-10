@@ -8,10 +8,8 @@ type EditArticlePageProps = {
 
 export const instant = false;
 
-export default async function EditArticlePage(
-  props: EditArticlePageProps
-) {
-  const id = Number((await props.params).id);
+export default async function EditArticlePage(props: EditArticlePageProps) {
+  const id = String((await props.params).id);
   const article = await getArticle(id);
 
   if (!article) {
@@ -20,16 +18,14 @@ export default async function EditArticlePage(
 
   return (
     <main className="mx-auto w-full max-w-2xl p-4">
-      <h1 className="mb-6 text-2xl font-bold">
-        Modifier l’article
-      </h1>
+      <h1 className="mb-6 text-2xl font-bold">Modifier l’article</h1>
 
       <form action={editArticle} className="flex flex-col gap-4">
         <input type="hidden" name="id" value={id} />
 
         <Field
           label="Titre"
-          name="titre"
+          name="title"
           defaultValue={article.title}
           required
         />
@@ -38,7 +34,7 @@ export default async function EditArticlePage(
           <span>Contenu</span>
 
           <textarea
-            name="contenu"
+            name="content"
             defaultValue={article.content}
             rows={8}
             required
@@ -46,9 +42,7 @@ export default async function EditArticlePage(
           />
         </label>
 
-        <Button type="submit">
-          Enregistrer les modifications
-        </Button>
+        <Button type="submit">Enregistrer les modifications</Button>
       </form>
     </main>
   );
