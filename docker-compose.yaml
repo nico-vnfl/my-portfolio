@@ -19,3 +19,10 @@ volumes:
 # docker system prune -a //supprime toutes les images de docker pour nettoyer le disque dur
 # docker compose config : affiche les variables 
 # docker compose up : amène tout les services -> peu importe le pc et ou on a la meme DB
+
+#services: (déjà écrit)
+  web:
+    build: .
+    environment:
+      SECRET: ${SECRET}
+      DATABASE_URL: ${DATABASE_URL}
