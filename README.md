@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Nicolas Vannuffel
 
-## Getting Started
+Site personnel réalisé pour le cours _Technologies web_ (ECAM) : présentation, CV, blog et liste de tâches.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (App Router, Server Components, Server Actions) + **TypeScript**
+- **Tailwind CSS 4** (mobile-first, mode sombre)
+- **PostgreSQL** + **Drizzle ORM** (migrations SQL dans `drizzle/`)
+- **Docker** (image multi-stage, `docker-compose.yml`) + **GitHub Actions** (image publiée sur `ghcr.io`)
+
+## Fonctionnalités
+
+| Page                  | Rôle                                                      |
+| --------------------- | --------------------------------------------------------- |
+| `/`                   | présentation + 3 derniers articles                        |
+| `/cv`                 | CV                                                        |
+| `/blog`               | liste des articles                                        |
+| `/blog/new`           | créer un article (connecté)                               |
+| `/blog/[id]`          | lire un article ; modifier / supprimer (connecté)         |
+| `/blog/[id]/edit`     | modifier un article (connecté)                            |
+| `/todo`               | tâches : ajouter, cocher, supprimer                       |
+| `/login`, `/register` | connexion / inscription (mot de passe haché avec bcrypt)  |
+| `/api/health`         | test de santé de l'app et de la base (utilisé par Docker) |
+
+## Lancer le projet avec Docker
+
+```powershell
+Copy-Item .env.example .env   # puis remplacer les change_me
+docker compose up --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+→ http://localhost:3000. Les tables sont créées automatiquement au démarrage (migrations du dossier `drizzle/`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Arrêter : `docker compose down` (ajouter `-v` pour vider la base).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Développer en local
 
-## Learn More
+```powershell
+npm install
+docker compose up -d db   # seulement la base
+npx drizzle-kit push      # crée les tables
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Après une modification de `db/schema.ts` : supprimer le dossier `drizzle/` puis `npm run db:generate` (migrations utilisées par Docker).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Avant de pousser :
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```powershell
+npm run format
+npm run lint
+npm run typecheck
+```
 
-## Deploy on Vercel
+## Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/            pages (App Router)
+app/components/ composants réutilisables (Navbar, Footer, Button, Field, ArticleForm, ...)
+app/lib/        fonctions serveur : blog.ts, tasks.ts, auth.ts
+db/             connexion (index.ts) et tables (schema.ts)
+drizzle/        migrations SQL générées
+scripts/        migrate.mjs : applique les migrations au démarrage du conteneur
+deploy/         guide et scripts de déploiement sur une VM
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## CI/CD
+
+À chaque push sur `master`, `.github/workflows/01-ci-build.yml` vérifie le lint et le typage, construit l'image Docker et la publie sur `ghcr.io/nico-vnfl/my-portfolio` (tags `latest` et `sha-…`).
+
+Déploiement manuel sur une VM (phase 1), avec `docker-compose.prod.yml` et un `.env` contenant aussi `IMAGE_NAME=ghcr.io/nico-vnfl/my-portfolio` :
+
+```bash
+docker compose -f docker-compose.prod.yml pull app
+docker compose -f docker-compose.prod.yml up -d
+curl http://127.0.0.1:3000/api/health
+```
+
+Voir `deploy/VM_SETUP.md` pour la préparation de la VM.

@@ -1,3 +1,6 @@
+// champ de formulaire avec son label : <Field label="Titre" name="title" required />
+// le name="..." doit être le même que dans form.get("...") côté app/lib
+// pour un nombre : type="number" / pour une date : type="date"
 import type { InputHTMLAttributes } from "react";
 
 type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
@@ -5,7 +8,7 @@ type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
 };
 
 export default function Field(props: FieldProps) {
-  const { label, ...inputProps } = props;
+  const { label, ...inputProps } = props; // ...inputProps transmet name, type, required... à l'input
 
   return (
     <label className="flex flex-col gap-2">
@@ -16,4 +19,4 @@ export default function Field(props: FieldProps) {
       />
     </label>
   );
-} // span : entoure le texte du label; ...inputProps transmet les valeurs des attributs à input
+}

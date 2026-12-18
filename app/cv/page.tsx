@@ -1,15 +1,16 @@
-import CVEntry from "../components/CVEntry";
+import CVEntry from "@/app/components/CVEntry";
 
 export default function CVPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl p-4">
+    <section className="mx-auto w-full max-w-4xl p-4">
       <h1 className="mb-4 text-3xl font-bold">CV de Nicolas Vannuffel</h1>
       <div className="mb-4 grid grid-cols-1 items-start gap-4 sm:grid-cols-[auto_minmax(0,1fr)]">
-        <img
-          src="/Capture d'écran 2026-11-10 204019.png"
-          alt="photo d'identité"
-          className="mb-4 h-28 w-30 rounded-full object-cover"
-        />
+        <span
+          aria-hidden="true"
+          className="mb-4 flex h-28 w-28 items-center justify-center rounded-full bg-blue-900 text-4xl font-bold text-white"
+        >
+          NV
+        </span>
         <section
           aria-label="Coordonnées"
           className="min-w-0 rounded-lg border border-slate-300 bg-slate-100 p-4 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
@@ -19,28 +20,22 @@ export default function CVPage() {
           <dl className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
             <div className="min-w-0">
               <dt className="font-semibold">Téléphone</dt>
-              <dd className="wrap-break-words text-slate-700 dark:text-slate-300">
+              <dd className="wrap-break-word text-slate-700 dark:text-slate-300">
                 04**/**.**.**
               </dd>
             </div>
             <div className="min-w-0">
               <dt className="font-semibold">Adresse</dt>
-              <dd className="wrap-break-words text-slate-700 dark:text-slate-300">
+              <dd className="wrap-break-word text-slate-700 dark:text-slate-300">
                 Rue *****, **
               </dd>
-              <dd className="wrap-break-words text-slate-700 dark:text-slate-300">
+              <dd className="wrap-break-word text-slate-700 dark:text-slate-300">
                 **** ******
               </dd>
             </div>
             <div className="min-w-0">
-              <dt className="font-semibold">E-mail professionnel</dt>
-              <dd className="wrap-break-words text-slate-700 dark:text-slate-300">
-                *******.*********@***.be
-              </dd>
-            </div>
-            <div className="min-w-0">
               <dt className="font-semibold">E-mail personnel</dt>
-              <dd className="wrap-break-words text-slate-700 dark:text-slate-300">
+              <dd className="wrap-break-word text-slate-700 dark:text-slate-300">
                 *******.*********@******.com
               </dd>
             </div>
@@ -49,21 +44,21 @@ export default function CVPage() {
       </div>
       <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <CVEntry
-          titre="Etudiant en ingénierie industrielle (électronique)"
+          titre="Étudiant en ingénierie industrielle (électronique)"
           employeur="ECAM Brussels Engineering School"
           durée="2024-..."
         >
           <div className="mt-4 space-y-5 text-sm leading-relaxed">
             <p className="text-slate-700 dark:text-slate-300">
               En troisième année de bachelier, après deux ans de formation
-              commune aux sciences de l'ingénieur industriel, je développe des
+              commune aux sciences de l’ingénieur industriel, je développe des
               compétences en électronique et en informatique à travers les
               cours, les laboratoires et les projets.
             </p>
 
             <section>
               <h3 className="mb-2 font-semibold text-blue-900 dark:text-blue-300">
-                Socle commun en sciences de l'ingénieur industriel — années 1 et
+                Socle commun en sciences de l’ingénieur industriel — années 1 et
                 2
               </h3>
               <p className="text-slate-700 dark:text-slate-300">
@@ -112,11 +107,11 @@ export default function CVPage() {
               </h3>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
-                  <strong>Euroweek 2026 (Pologne):</strong> Programme Erasmus+
-                  durant lequel j'ai travaillé plusieurs semaines en
+                  <strong>Euroweek 2026 (Pologne) :</strong> Programme Erasmus+
+                  durant lequel j’ai travaillé plusieurs semaines en
                   collaboration avec des étudiants internationaux. Ce programme
-                  s'est terminé par la défense des différents projets durant une
-                  semaine à l'Université de Katowice (PL).
+                  s’est terminé par la défense des différents projets durant une
+                  semaine à l’Université de Katowice (PL).
                 </li>
               </ul>
             </section>
@@ -124,23 +119,8 @@ export default function CVPage() {
         </CVEntry>
         <aside
           className="flex min-w-0 flex-col gap-4"
-          aria-label="Formation complémentaire, langues et centres d’intérêt"
+          aria-label="Langues et centres d’intérêt"
         >
-          <CVEntry
-            titre="***"
-            employeur="***"
-            durée="2023-..."
-          >
-            <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              <h3 className="mb-2 font-semibold text-blue-900 dark:text-blue-300">
-                {" "}
-                Formation en cours{" "}
-              </h3>
-              leadership, travail en équipe et acquisition de compétences
-              techniques et ***.
-            </p>
-          </CVEntry>
-
           <article className="rounded-lg border border-slate-300 bg-slate-100 p-4 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
             <h2 className="mb-3 text-xl font-bold">Langues</h2>
             <dl className="space-y-3 text-sm">
@@ -171,6 +151,6 @@ export default function CVPage() {
           </article>
         </aside>
       </div>
-    </main>
+    </section>
   );
 }

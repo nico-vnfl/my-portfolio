@@ -1,46 +1,32 @@
+// barre de navigation (dans le <header> de layout.tsx)
 import Link from "next/link";
 
+const links = [
+  { href: "/", label: "Accueil" },
+  { href: "/cv", label: "CV" },
+  { href: "/blog", label: "Blog" },
+  { href: "/todo", label: "Tâches" },
+  { href: "/login", label: "Connexion" },
+  { href: "/register", label: "Inscription" },
+];
 
 export default function Navbar() {
   return (
-    <nav className="bg-gray-800 text-white p-4">
-      <ul className="flex flex-col gap-4 md:flex-row md:flex-wrap">
-        <li>
-          <Link href="/" className="hover:text-gray-400">
-            Home
-          </Link>
-        </li>
-
-        <li>
-          <Link href="/my-first-page" className="hover:text-gray-400">
-            My First Page
-          </Link>
-        </li>
-
-        <li>
-          <Link href="/cv" className="hover:text-gray-400">
-            CV
-          </Link>
-        </li>
-
-        <li>
-          <Link href="/login" className="hover:text-gray-400">
-            Connexion
-          </Link>
-        </li>
-
-        <li>
-          <Link href="/blog/new" className="hover:text-gray-400">
-            Nouvel article
-          </Link>
-        </li>
-
-        <li>
-          <Link href="/blog/" className="hover:text-gray-400">
-            Articles publiés
-          </Link>
-        </li>
-      </ul>
+    <nav className="bg-gray-800 py-4 text-white">
+      <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 px-4 md:flex-row md:items-center md:justify-between">
+        <Link href="/" className="text-lg font-bold">
+          Nicolas Vannuffel
+        </Link>
+        <ul className="flex flex-wrap gap-4">
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className="hover:text-gray-400">
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }

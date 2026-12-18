@@ -1,28 +1,28 @@
-// décrit la structure de la table
-// ce fichier doit etre le seul a etre changé a l'exam puis push
+// tables de la base de données
 
-import { boolean, pgTable, text, uuid } from "drizzle-orm/pg-core";
-
-
-export const tasksTable = pgTable("tasks", {
-  id: uuid().defaultRandom().primaryKey(),
-  title: text().notNull(),
-  done: boolean().default(false).notNull(),
-});
+import {
+  boolean,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
 
 export const usersTable = pgTable("users", {
-  //auth
-  id: uuid().defaultRandom().primaryKey(),
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
   login: text().notNull().unique(),
   password: text().notNull(),
-
 });
 
 export const articlesTable = pgTable("articles", {
-  id: uuid().defaultRandom().primaryKey(),
+  id: integer().primaryKey().generatedAlwaysAsIdentity(), // entier auto-incrémenté
   title: text().notNull(),
-  content: text().notNull(), // content rajouté pour ajouter une ligne a la table
-  done: boolean().default(false).notNull(),
+  content: text().notNull(),
+  createdAt: timestamp().defaultNow().notNull(), // rempli automatiquement à la création
 });
 
-// après chaque changement dans shcema, run "npx drizzle-kit push"
+export const tasksTable = pgTable("tasks", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  title: text().notNull(),
+  done: boolean().default(false).notNull(),
+});

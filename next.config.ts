@@ -1,16 +1,17 @@
+// config Next -> pas modifier à l'exam
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "standalone", // pour Docker : crée un petit serveur autonome dans .next/standalone
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
+  cacheComponents: true, // active "use cache" / cacheTag / updateTag
   partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
+        loaders: ["@tailwindcss/turbopack"], // tailwind
         as: "*.css",
       },
     },
